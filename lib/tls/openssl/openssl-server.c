@@ -499,6 +499,33 @@ lws_tls_server_vhost_backend_init(const struct lws_context_creation_info *info,
 {
 	unsigned long error;
 	SSL_METHOD *method = (SSL_METHOD *)SSLv23_server_method();
+#if defined(USE_WOLFSSL)
+	long
+#else
+#if defined(LWS_WITH_BORINGSSL)
+	uint32_t
+#else
+#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && !defined(LIBRESSL_VERSION_NUMBER)
+	unsigned long
+#else
+	long
+#endif
+#endif
+#endif
+		ssl_options_set_value;
+#if (OPENSSL_VERSION_NUMBER >= 0x009080df) && !defined(USE_WOLFSSL)
+/* SSL_clear_options introduced in 0.9.8m */
+#if defined(LWS_WITH_BORINGSSL)
+	uint32_t
+#else
+#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && !defined(LIBRESSL_VERSION_NUMBER)
+	unsigned long
+#else
+	long
+#endif
+#endif
+		ssl_options_clear_value;
+#endif
 
 	if (!method) {
 		const char *s;
@@ -569,30 +596,17 @@ lws_tls_server_vhost_backend_init(const struct lws_context_creation_info *info,
 			 __func__);
 	}
 
+	ssl_options_set_value =
 #if defined(USE_WOLFSSL)
-		long
+			(long)
 #else
 #if defined(LWS_WITH_BORINGSSL)
-		uint32_t
+			(uint32_t)
 #else
 #if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && !defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-		unsigned long
+			(unsigned long)
 #else
-		long
-#endif
-#endif
-#endif
-			ssl_options_set_value =
-#if defined(USE_WOLFSSL)
-				(long)
-#else
-#if defined(LWS_WITH_BORINGSSL)
-				(uint32_t)
-#else
-#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && !defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-				(unsigned long)
-#else
-				(long)
+			(long)
 #endif
 #endif
 #endif
@@ -604,24 +618,14 @@ lws_tls_server_vhost_backend_init(const struct lws_context_creation_info *info,
 #if (OPENSSL_VERSION_NUMBER >= 0x009080df) && !defined(USE_WOLFSSL)
 
 /* SSL_clear_options introduced in 0.9.8m */
-#if defined(LWS_WITH_BORINGSSL)
-	uint32_t
-#else
-#if (OPENSSL_VERSION_NUMBER >= 0x10003000l)  && !defined(LIBRESSL_VERSION_NUMBER)/* not documented by openssl */
-	unsigned long
-#else
-	long
-#endif
-#endif
-
 	ssl_options_clear_value =
 #if defined(LWS_WITH_BORINGSSL)
-				(uint32_t)
+			(uint32_t)
 #else
 #if (OPENSSL_VERSION_NUMBER >= 0x10003000l)  && !defined(LIBRESSL_VERSION_NUMBER)/* not documented by openssl */
-				(unsigned long)
+			(unsigned long)
 #else
-				(long)
+			(long)
 #endif
 #endif
 					info->ssl_options_clear;

@@ -42,7 +42,10 @@ endif()
 
 if(CMAKE_SYSTEM_NAME MATCHES "Windows")
 if(MSVC)
-add_compile_options(/utf-8)
+	# /utf-8 needs VS2015 Update 2 or later; older cl.exe rejects the option
+	if(MSVC_VERSION GREATER 1900)
+		add_compile_options(/utf-8)
+	endif()
 else()
 add_compile_options(-Wno-old-style-definition)
 endif()
@@ -813,10 +816,12 @@ if (MSVC)
 	add_definitions(-D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE)
 	# Fail the build if any warnings
 	add_compile_options(/W3)
-	# Unbreak MSVC broken preprocessor __VA_ARGS__ behaviour
+	# Unbreak MSVC broken preprocessor __VA_ARGS__ behaviour (VS2017 15.8+
+	# only; older cl.exe has only the traditional preprocessor and does not
+	# know these options or the C5105 diagnostic)
 	if (MSVC_VERSION GREATER 1925)
 		add_compile_options(/Zc:preprocessor /wd5105)
-	else()
+	elseif (MSVC_VERSION GREATER 1914)
 		add_compile_options(/experimental:preprocessor /wd5105)
 	endif()
 endif(MSVC)
@@ -940,3 +945,15 @@ configure_file(
        "${PROJECT_BINARY_DIR}/lws_config.h")
 
 add_subdirectory(lib)
+
+# 只导出公有头：装到 <prefix>/third-part/libwebsockets，消费方加上
+# -I<prefix>/third-part/libwebsockets 后即可 #include <libwebsockets.h>。
+# 与 third-part/zlib 的头文件安装布局保持一致。
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/include/libwebsockets.h"
+    DESTINATION third-part/libwebsockets)
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/libwebsockets"
+    DESTINATION third-part/libwebsockets
+    FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/lws_config.h"
+              "${CMAKE_CURRENT_BINARY_DIR}/lws_config_private.h"
+    DESTINATION third-part/libwebsockets OPTIONAL)

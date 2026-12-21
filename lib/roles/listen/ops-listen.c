@@ -178,8 +178,8 @@ int rops_handle_POLLOUT_listen(struct lws *wsi)
 }
 
 static const lws_rops_t rops_table_listen[] = {
-	/*  1 */ { .handle_POLLIN	  = rops_handle_POLLIN_listen },
-	/*  2 */ { .handle_POLLOUT	  = rops_handle_POLLOUT_listen },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_listen),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_listen),
 };
 
 const struct lws_role_ops role_ops_listen = {

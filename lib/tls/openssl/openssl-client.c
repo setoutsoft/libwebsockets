@@ -732,6 +732,35 @@ lws_tls_client_create_vhost_context(struct lws_vhost *vh,
 	X509 *client_CA;
 	char c;
 	int n;
+#if !defined(USE_WOLFSSL)
+#if defined(LWS_WITH_BORINGSSL)
+	uint32_t
+#else
+#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
+	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
+	unsigned long
+#else
+	long
+#endif
+#endif
+#else
+	long
+#endif
+		ssl_client_options_set_value;
+#if (OPENSSL_VERSION_NUMBER >= 0x009080df) && !defined(USE_WOLFSSL)
+/* SSL_clear_options introduced in 0.9.8m */
+#if defined(LWS_WITH_BORINGSSL)
+	uint32_t
+#else
+#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
+	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
+	unsigned long
+#else
+	long
+#endif
+#endif
+		ssl_client_options_clear_value;
+#endif
 
 	/* basic openssl init already happened in context init */
 
@@ -910,30 +939,16 @@ lws_tls_client_create_vhost_context(struct lws_vhost *vh,
 			 SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER |
 			 SSL_MODE_RELEASE_BUFFERS);
 
+	ssl_client_options_set_value =
 #if !defined(USE_WOLFSSL)
 #if defined(LWS_WITH_BORINGSSL)
-				uint32_t
+			(uint32_t)
 #else
 #if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
 	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-		unsigned long
+			(unsigned long)
 #else
-		long
-#endif
-#endif
-#else
-		long
-#endif
-			ssl_client_options_set_value =
-#if !defined(USE_WOLFSSL)
-#if defined(LWS_WITH_BORINGSSL)
-				(uint32_t)
-#else
-#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
-	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-				(unsigned long)
-#else
-				(long)
+			(long)
 #endif
 #endif
 #endif
@@ -945,26 +960,15 @@ lws_tls_client_create_vhost_context(struct lws_vhost *vh,
 #if (OPENSSL_VERSION_NUMBER >= 0x009080df) && !defined(USE_WOLFSSL)
 
 	/* SSL_clear_options introduced in 0.9.8m */
+	ssl_client_options_clear_value =
 #if defined(LWS_WITH_BORINGSSL)
-                uint32_t
+			(uint32_t)
 #else
 #if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
 	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-		unsigned long
+			(unsigned long)
 #else
-		long
-#endif
-#endif
-
-			ssl_client_options_clear_value =
-#if defined(LWS_WITH_BORINGSSL)
-				(uint32_t)
-#else
-#if (OPENSSL_VERSION_NUMBER >= 0x10003000l) && \
-	!defined(LIBRESSL_VERSION_NUMBER) /* not documented by openssl */
-				(unsigned long)
-#else
-				(long)
+			(long)
 #endif
 #endif
 			info->ssl_client_options_clear;

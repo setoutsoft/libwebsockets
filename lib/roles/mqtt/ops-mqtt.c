@@ -594,14 +594,14 @@ rops_close_kill_connection_mqtt(struct lws *wsi, enum lws_close_status reason)
 }
 
 static const lws_rops_t rops_table_mqtt[] = {
-	/*  1 */ { .handle_POLLIN	  = rops_handle_POLLIN_mqtt },
-	/*  2 */ { .handle_POLLOUT	  = rops_handle_POLLOUT_mqtt },
-	/*  3 */ { .callback_on_writable  = rops_callback_on_writable_mqtt },
-	/*  4 */ { .close_role		  = rops_close_role_mqtt },
-	/*  5 */ { .close_kill_connection = rops_close_kill_connection_mqtt },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_mqtt),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_mqtt),
+	/*  3 */ LWS_ROPS_ENTRY(callback_on_writable, rops_callback_on_writable_mqtt),
+	/*  4 */ LWS_ROPS_ENTRY(close_role, rops_close_role_mqtt),
+	/*  5 */ LWS_ROPS_ENTRY(close_kill_connection, rops_close_kill_connection_mqtt),
 #if defined(LWS_WITH_CLIENT)
-	/*  6 */ { .client_bind		  = rops_client_bind_mqtt },
-	/*  7 */ { .issue_keepalive	  = rops_issue_keepalive_mqtt },
+	/*  6 */ LWS_ROPS_ENTRY(client_bind, rops_client_bind_mqtt),
+	/*  7 */ LWS_ROPS_ENTRY(issue_keepalive, rops_issue_keepalive_mqtt),
 #endif
 };
 

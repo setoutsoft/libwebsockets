@@ -195,10 +195,10 @@ rops_handle_POLLOUT_raw_proxy(struct lws *wsi)
 }
 
 static const lws_rops_t rops_table_raw_proxy[] = {
-	/*  1 */ { .handle_POLLIN	= rops_handle_POLLIN_raw_proxy },
-	/*  2 */ { .handle_POLLOUT	= rops_handle_POLLOUT_raw_proxy },
-	/*  3 */ { .adoption_bind	= rops_adoption_bind_raw_proxy },
-	/*  4 */ { .client_bind		= rops_client_bind_raw_proxy },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_raw_proxy),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_raw_proxy),
+	/*  3 */ LWS_ROPS_ENTRY(adoption_bind, rops_adoption_bind_raw_proxy),
+	/*  4 */ LWS_ROPS_ENTRY(client_bind, rops_client_bind_raw_proxy),
 };
 
 

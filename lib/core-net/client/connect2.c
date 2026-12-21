@@ -32,12 +32,19 @@
 static int
 lws_getaddrinfo46(struct lws *wsi, const char *ads, struct addrinfo **result)
 {
-	lws_metrics_caliper_declare(cal, wsi->a.context->mt_conn_dns);
 	struct addrinfo hints;
 #if defined(LWS_WITH_SYS_METRICS)
 	char buckname[32];
 #endif
 	int n;
+
+	/*
+	 * The caliper declaration must stay below the variable declarations:
+	 * when metrics are disabled the macro expands to nothing, and when
+	 * enabled it expands to a declaration; either way a C89 compiler
+	 * needs declarations to precede statements in the block.
+	 */
+	lws_metrics_caliper_declare(cal, wsi->a.context->mt_conn_dns);
 
 	memset(&hints, 0, sizeof(hints));
 	*result = NULL;

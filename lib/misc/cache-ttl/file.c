@@ -944,17 +944,19 @@ lws_cache_nscookiejar_debug_dump(struct lws_cache_ttl_lru *_c)
 }
 #endif
 
-const struct lws_cache_ops lws_cache_ops_nscookiejar = {
-	.create			= lws_cache_nscookiejar_create,
-	.destroy		= lws_cache_nscookiejar_destroy,
-	.expunge		= lws_cache_nscookiejar_expunge,
+/* positional initialization for C89 (field order per struct lws_cache_ops) */
 
-	.write			= lws_cache_nscookiejar_write,
-	.tag_match		= lws_cache_nscookiejar_tag_match,
-	.lookup			= lws_cache_nscookiejar_lookup,
-	.invalidate		= lws_cache_nscookiejar_invalidate,
-	.get			= lws_cache_nscookiejar_get,
+const struct lws_cache_ops lws_cache_ops_nscookiejar = {
+	/* create */		lws_cache_nscookiejar_create,
+	/* destroy */		lws_cache_nscookiejar_destroy,
+	/* expunge */		lws_cache_nscookiejar_expunge,
+
+	/* write */		lws_cache_nscookiejar_write,
+	/* tag_match */		lws_cache_nscookiejar_tag_match,
+	/* lookup */		lws_cache_nscookiejar_lookup,
+	/* invalidate */	lws_cache_nscookiejar_invalidate,
+	/* get */		lws_cache_nscookiejar_get,
 #if defined(_DEBUG)
-	.debug_dump		= lws_cache_nscookiejar_debug_dump,
+	/* debug_dump */	lws_cache_nscookiejar_debug_dump,
 #endif
 };

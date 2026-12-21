@@ -117,7 +117,7 @@ rops_handle_POLLIN_pipe(struct lws_context_per_thread *pt, struct lws *wsi,
 }
 
 static const lws_rops_t rops_table_pipe[] = {
-	/*  1 */ { .handle_POLLIN	= rops_handle_POLLIN_pipe },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_pipe),
 };
 
 

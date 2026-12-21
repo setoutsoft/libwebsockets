@@ -2080,18 +2080,18 @@ rops_issue_keepalive_ws(struct lws *wsi, int isvalid)
 }
 
 static const lws_rops_t rops_table_ws[] = {
-	/*  1 */ { .init_vhost		    = rops_init_vhost_ws },
-	/*  2 */ { .destroy_vhost	    = rops_destroy_vhost_ws },
-	/*  3 */ { .service_flag_pending    = rops_service_flag_pending_ws },
-	/*  4 */ { .handle_POLLIN	    = rops_handle_POLLIN_ws },
-	/*  5 */ { .handle_POLLOUT	    = rops_handle_POLLOUT_ws },
-	/*  6 */ { .callback_on_writable    = rops_callback_on_writable_ws },
-	/*  7 */ { .write_role_protocol	    = rops_write_role_protocol_ws },
-	/*  8 */ { .close_via_role_protocol = rops_close_via_role_protocol_ws },
-	/*  9 */ { .close_role		    = rops_close_role_ws },
-	/* 10 */ { .close_kill_connection   = rops_close_kill_connection_ws },
-	/* 11 */ { .destroy_role	    = rops_destroy_role_ws },
-	/* 12 */ { .issue_keepalive	    = rops_issue_keepalive_ws },
+	/*  1 */ LWS_ROPS_ENTRY(init_vhost, rops_init_vhost_ws),
+	/*  2 */ LWS_ROPS_ENTRY(destroy_vhost, rops_destroy_vhost_ws),
+	/*  3 */ LWS_ROPS_ENTRY(service_flag_pending, rops_service_flag_pending_ws),
+	/*  4 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_ws),
+	/*  5 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_ws),
+	/*  6 */ LWS_ROPS_ENTRY(callback_on_writable, rops_callback_on_writable_ws),
+	/*  7 */ LWS_ROPS_ENTRY(write_role_protocol, rops_write_role_protocol_ws),
+	/*  8 */ LWS_ROPS_ENTRY(close_via_role_protocol, rops_close_via_role_protocol_ws),
+	/*  9 */ LWS_ROPS_ENTRY(close_role, rops_close_role_ws),
+	/* 10 */ LWS_ROPS_ENTRY(close_kill_connection, rops_close_kill_connection_ws),
+	/* 11 */ LWS_ROPS_ENTRY(destroy_role, rops_destroy_role_ws),
+	/* 12 */ LWS_ROPS_ENTRY(issue_keepalive, rops_issue_keepalive_ws),
 };
 
 const struct lws_role_ops role_ops_ws = {

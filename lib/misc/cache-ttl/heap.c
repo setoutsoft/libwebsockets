@@ -592,17 +592,19 @@ lws_cache_heap_debug_dump(struct lws_cache_ttl_lru *_c)
 }
 #endif
 
-const struct lws_cache_ops lws_cache_ops_heap = {
-	.create			= lws_cache_heap_create,
-	.destroy		= lws_cache_heap_destroy,
-	.expunge		= lws_cache_heap_expunge,
+/* positional initialization for C89 (field order per struct lws_cache_ops) */
 
-	.write			= lws_cache_heap_write,
-	.tag_match		= lws_cache_heap_tag_match,
-	.lookup			= lws_cache_heap_lookup,
-	.invalidate		= lws_cache_heap_invalidate,
-	.get			= lws_cache_heap_get,
+const struct lws_cache_ops lws_cache_ops_heap = {
+	/* create */		lws_cache_heap_create,
+	/* destroy */		lws_cache_heap_destroy,
+	/* expunge */		lws_cache_heap_expunge,
+
+	/* write */		lws_cache_heap_write,
+	/* tag_match */		lws_cache_heap_tag_match,
+	/* lookup */		lws_cache_heap_lookup,
+	/* invalidate */	lws_cache_heap_invalidate,
+	/* get */		lws_cache_heap_get,
 #if defined(_DEBUG)
-	.debug_dump		= lws_cache_heap_debug_dump,
+	/* debug_dump */	lws_cache_heap_debug_dump,
 #endif
 };

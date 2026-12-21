@@ -32,6 +32,14 @@
 void lwsl_emit_optee(int level, const char *line);
 #endif
 
+#if LWS_MAX_SMP > 1
+
+/*
+ * LWS_MAX_SMP > 1 inserts a pthread member before the flags, defeating C89
+ * positional initialization; keep the C99 designated form (such builds need
+ * a C99-capable toolchain anyway).
+ */
+
 lws_log_cx_t log_cx = {
 #if !defined(LWS_PLAT_OPTEE)
 	.u.emit				= lwsl_emit_stderr,
@@ -40,6 +48,30 @@ lws_log_cx_t log_cx = {
 #endif
 	.lll_flags			= LLL_ERR | LLL_WARN | LLL_NOTICE,
 };
+
+#else
+
+/*
+ * C89-compatible positional initialization (older MSVC has no C99
+ * designated initializers); field order per struct lws_log_cx in lws-logs.h
+ */
+
+lws_log_cx_t log_cx = {
+#if !defined(LWS_PLAT_OPTEE)
+	/* .u.emit */			{ lwsl_emit_stderr },
+#else
+	/* .u.emit */			{ lwsl_emit_optee },
+#endif
+	/* .refcount_cb */		NULL,
+	/* .prepend */			NULL,
+	/* .parent */			NULL,
+	/* .opaque */			NULL,
+	/* .stg */			NULL,
+	/* .lll_flags */		LLL_ERR | LLL_WARN | LLL_NOTICE,
+	/* .refcount */			0,
+};
+
+#endif
 
 #if !defined(LWS_PLAT_OPTEE) && !defined(LWS_WITH_NO_LOGS)
 static const char * log_level_names ="EWNIDPHXCLUT??";

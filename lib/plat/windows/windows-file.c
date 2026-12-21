@@ -94,6 +94,8 @@ lws_fileofs_t
 _lws_plat_file_seek_cur(lws_fop_fd_t fop_fd, lws_fileofs_t offset)
 {
 	LARGE_INTEGER l;
+	LARGE_INTEGER zero;
+	LARGE_INTEGER newPos;
 
 	l.QuadPart = offset;
 	if (!SetFilePointerEx((HANDLE)fop_fd->filesystem_priv, l, NULL, FILE_CURRENT))
@@ -102,9 +104,7 @@ _lws_plat_file_seek_cur(lws_fop_fd_t fop_fd, lws_fileofs_t offset)
 		return -1;
 	}
 
-	LARGE_INTEGER zero;
 	zero.QuadPart = 0;
-	LARGE_INTEGER newPos;
 	if (!SetFilePointerEx((HANDLE)fop_fd->filesystem_priv, zero, &newPos, FILE_CURRENT))
 	{
 		lwsl_err("error seeking from cur %ld, offset %ld\n", (long)fop_fd->pos, (long)offset);

@@ -79,8 +79,8 @@ rops_adoption_bind_raw_file(struct lws *wsi, int type, const char *vh_prot_name)
 }
 
 static const lws_rops_t rops_table_raw_file[] = {
-	/*  1 */ { .handle_POLLIN	= rops_handle_POLLIN_raw_file },
-	/*  2 */ { .adoption_bind	= rops_adoption_bind_raw_file },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_raw_file),
+	/*  2 */ LWS_ROPS_ENTRY(adoption_bind, rops_adoption_bind_raw_file),
 };
 
 const struct lws_role_ops role_ops_raw_file = {

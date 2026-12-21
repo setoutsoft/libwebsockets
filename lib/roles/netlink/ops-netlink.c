@@ -604,8 +604,8 @@ bail:
 }
 
 static const lws_rops_t rops_table_netlink[] = {
-	/*  1 */ { .pt_init_destroy	= rops_pt_init_destroy_netlink },
-	/*  2 */ { .handle_POLLIN	= rops_handle_POLLIN_netlink },
+	/*  1 */ LWS_ROPS_ENTRY(pt_init_destroy, rops_pt_init_destroy_netlink),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_netlink),
 };
 
 const struct lws_role_ops role_ops_netlink = {

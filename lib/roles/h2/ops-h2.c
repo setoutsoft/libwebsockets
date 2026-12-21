@@ -1359,23 +1359,23 @@ rops_issue_keepalive_h2(struct lws *wsi, int isvalid)
 
 static const lws_rops_t rops_table_h2[] = {
 #if defined(LWS_WITH_SERVER)
-	/*  1 */ { .check_upgrades	  = rops_check_upgrades_h2 },
+	/*  1 */ LWS_ROPS_ENTRY(check_upgrades, rops_check_upgrades_h2),
 #else
-	/*  1 */ { .check_upgrades	  = NULL },
+	/*  1 */ LWS_ROPS_ENTRY(check_upgrades, NULL),
 #endif
-	/*  2 */ { .pt_init_destroy	  = rops_pt_init_destroy_h2 },
-	/*  3 */ { .init_vhost		  = rops_init_vhost_h2 },
-	/*  4 */ { .handle_POLLIN	  = rops_handle_POLLIN_h2 },
-	/*  5 */ { .handle_POLLOUT	  = rops_handle_POLLOUT_h2 },
-	/*  6 */ { .perform_user_POLLOUT  = rops_perform_user_POLLOUT_h2 },
-	/*  7 */ { .callback_on_writable  = rops_callback_on_writable_h2 },
-	/*  8 */ { .tx_credit		  = rops_tx_credit_h2 },
-	/*  9 */ { .write_role_protocol	  = rops_write_role_protocol_h2 },
-	/* 10 */ { .encapsulation_parent  = rops_encapsulation_parent_h2 },
-	/* 11 */ { .alpn_negotiated	  = rops_alpn_negotiated_h2 },
-	/* 12 */ { .close_kill_connection = rops_close_kill_connection_h2 },
-	/* 13 */ { .destroy_role	  = rops_destroy_role_h2 },
-	/* 14 */ { .issue_keepalive	  = rops_issue_keepalive_h2 },
+	/*  2 */ LWS_ROPS_ENTRY(pt_init_destroy, rops_pt_init_destroy_h2),
+	/*  3 */ LWS_ROPS_ENTRY(init_vhost, rops_init_vhost_h2),
+	/*  4 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_h2),
+	/*  5 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_h2),
+	/*  6 */ LWS_ROPS_ENTRY(perform_user_POLLOUT, rops_perform_user_POLLOUT_h2),
+	/*  7 */ LWS_ROPS_ENTRY(callback_on_writable, rops_callback_on_writable_h2),
+	/*  8 */ LWS_ROPS_ENTRY(tx_credit, rops_tx_credit_h2),
+	/*  9 */ LWS_ROPS_ENTRY(write_role_protocol, rops_write_role_protocol_h2),
+	/* 10 */ LWS_ROPS_ENTRY(encapsulation_parent, rops_encapsulation_parent_h2),
+	/* 11 */ LWS_ROPS_ENTRY(alpn_negotiated, rops_alpn_negotiated_h2),
+	/* 12 */ LWS_ROPS_ENTRY(close_kill_connection, rops_close_kill_connection_h2),
+	/* 13 */ LWS_ROPS_ENTRY(destroy_role, rops_destroy_role_h2),
+	/* 14 */ LWS_ROPS_ENTRY(issue_keepalive, rops_issue_keepalive_h2),
 };
 
 

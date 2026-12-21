@@ -42,21 +42,32 @@ elops_foreign_thread_poll(struct lws_context *cx, int tsi)
 	return vpt->inside_poll;
 }
 
+/* positional initialization for C89 (field order per struct lws_event_loop_ops) */
+
 struct lws_event_loop_ops event_loop_ops_poll = {
-	.name				= "poll",
-
-	.foreign_thread			= elops_foreign_thread_poll,
-
-	.flags				= LELOF_ISPOLL,
+	/* name */			"poll",
+	/* init_context */		NULL,
+	/* destroy_context1 */		NULL,
+	/* destroy_context2 */		NULL,
+	/* init_vhost_listen_wsi */	NULL,
+	/* init_pt */			NULL,
+	/* wsi_logical_close */		NULL,
+	/* check_client_connect_ok */	NULL,
+	/* close_handle_manually */	NULL,
+	/* sock_accept */		NULL,
+	/* io */			NULL,
+	/* run_pt */			NULL,
+	/* destroy_pt */		NULL,
+	/* destroy_wsi */		NULL,
+	/* foreign_thread */		elops_foreign_thread_poll,
+	/* flags */			LELOF_ISPOLL,
 };
 
 const lws_plugin_evlib_t evlib_poll = {
-	.hdr = {
-		"poll",
-		"lws_evlib_plugin",
-		"n/a",
-		LWS_PLUGIN_API_MAGIC
-	},
+	/* hdr.name */			"poll",
+	/* hdr._class */		"lws_evlib_plugin",
+	/* hdr.lws_build_hash */	"n/a",
+	/* hdr.api_magic */		LWS_PLUGIN_API_MAGIC,
 
-	.ops	= &event_loop_ops_poll
+	/* ops */			&event_loop_ops_poll
 };

@@ -529,8 +529,8 @@ rops_pt_init_destroy_dbus(struct lws_context *context,
 }
 
 static const lws_rops_t rops_table_dbus[] = {
-	/*  1 */ { .pt_init_destroy	= rops_pt_init_destroy_dbus },
-	/*  2 */ { .handle_POLLIN	= rops_handle_POLLIN_dbus },
+	/*  1 */ LWS_ROPS_ENTRY(pt_init_destroy, rops_pt_init_destroy_dbus),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_dbus),
 };
 
 const struct lws_role_ops role_ops_dbus = {

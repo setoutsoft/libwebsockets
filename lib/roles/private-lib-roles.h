@@ -278,6 +278,19 @@ typedef union lws_rops {
 	lws_rops_issue_keepalive_t		issue_keepalive;
 } lws_rops_t;
 
+/*
+ * C89-compatible (MSVC <= 2012 has no C99 designated initializers) rops
+ * table entry helper.  All union members are function pointers of identical
+ * representation, so the C89 fallback initializes through the first member
+ * with a cast; the reader (lws_rops_func_fidx) reinterprets it as the
+ * member selected by the role op index.
+ */
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define LWS_ROPS_ENTRY(_member, _fn) { (lws_rops_check_upgrades_t)(_fn) }
+#else
+#define LWS_ROPS_ENTRY(_member, _fn) { . _member = _fn }
+#endif
+
 typedef enum {
 	LWS_ROPS_check_upgrades,
 	LWS_ROPS_pt_init_destroy,

@@ -338,14 +338,14 @@ rops_client_bind_raw_skt(struct lws *wsi,
 #endif
 
 static const lws_rops_t rops_table_raw_skt[] = {
-	/*  1 */ { .handle_POLLIN	  = rops_handle_POLLIN_raw_skt },
+	/*  1 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_raw_skt),
 #if defined(LWS_WITH_SERVER)
-	/*  2 */ { .adoption_bind	  = rops_adoption_bind_raw_skt },
+	/*  2 */ LWS_ROPS_ENTRY(adoption_bind, rops_adoption_bind_raw_skt),
 #else
-	/*  2 */ { .adoption_bind	  = NULL },
+	/*  2 */ LWS_ROPS_ENTRY(adoption_bind, NULL),
 #endif
 #if defined(LWS_WITH_CLIENT)
-	/*  3 */ { .client_bind		  = rops_client_bind_raw_skt },
+	/*  3 */ LWS_ROPS_ENTRY(client_bind, rops_client_bind_raw_skt),
 #endif
 };
 

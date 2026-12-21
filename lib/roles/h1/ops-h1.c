@@ -1107,19 +1107,19 @@ rops_pt_init_destroy_h1(struct lws_context *context,
 }
 
 static const lws_rops_t rops_table_h1[] = {
-	/*  1 */ { .pt_init_destroy	  = rops_pt_init_destroy_h1 },
-	/*  2 */ { .handle_POLLIN	  = rops_handle_POLLIN_h1 },
-	/*  3 */ { .handle_POLLOUT	  = rops_handle_POLLOUT_h1 },
-	/*  4 */ { .write_role_protocol	  = rops_write_role_protocol_h1 },
-	/*  5 */ { .alpn_negotiated	  = rops_alpn_negotiated_h1 },
-	/*  6 */ { .close_kill_connection = rops_close_kill_connection_h1 },
-	/*  7 */ { .destroy_role	  = rops_destroy_role_h1 },
+	/*  1 */ LWS_ROPS_ENTRY(pt_init_destroy, rops_pt_init_destroy_h1),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_h1),
+	/*  3 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_h1),
+	/*  4 */ LWS_ROPS_ENTRY(write_role_protocol, rops_write_role_protocol_h1),
+	/*  5 */ LWS_ROPS_ENTRY(alpn_negotiated, rops_alpn_negotiated_h1),
+	/*  6 */ LWS_ROPS_ENTRY(close_kill_connection, rops_close_kill_connection_h1),
+	/*  7 */ LWS_ROPS_ENTRY(destroy_role, rops_destroy_role_h1),
 #if defined(LWS_WITH_SERVER)
-	/*  8 */ { .adoption_bind	  = rops_adoption_bind_h1 },
+	/*  8 */ LWS_ROPS_ENTRY(adoption_bind, rops_adoption_bind_h1),
 #endif
 #if defined(LWS_WITH_CLIENT)
 	/*  8 if client and no server */
-	/*  9 */ { .client_bind		  = rops_client_bind_h1 },
+	/*  9 */ LWS_ROPS_ENTRY(client_bind, rops_client_bind_h1),
 #endif
 };
 

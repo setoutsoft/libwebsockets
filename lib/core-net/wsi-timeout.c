@@ -205,15 +205,16 @@ lws_validity_cb(lws_sorted_usec_list_t *sul)
 	/* one of either the ping or hangup validity threshold was crossed */
 
 	if (wsi->validity_hup) {
-		lwsl_wsi_info(wsi, "validity too old");
 		struct lws_context *cx = wsi->a.context;
-		struct lws_context_per_thread *pt = &cx->pt[(int)wsi->tsi];
+		struct lws_context_per_thread *cx_pt = &cx->pt[(int)wsi->tsi];
+
+		lwsl_wsi_info(wsi, "validity too old");
 
 		lws_context_lock(cx, __func__);
-		lws_pt_lock(pt, __func__);
+		lws_pt_lock(cx_pt, __func__);
 		__lws_close_free_wsi(wsi, LWS_CLOSE_STATUS_NOSTATUS,
 				     "validity timeout");
-		lws_pt_unlock(pt);
+		lws_pt_unlock(cx_pt);
 		lws_context_unlock(cx);
 		return;
 	}

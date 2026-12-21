@@ -33,6 +33,7 @@ _lws_plat_service_forced_tsi(struct lws_context *context, int tsi)
 {
 	struct lws_context_per_thread *pt = &context->pt[tsi];
 	int m, n, r;
+	unsigned int fds_count;
 
 	r = lws_service_flag_pending(context, tsi);
 
@@ -41,7 +42,7 @@ _lws_plat_service_forced_tsi(struct lws_context *context, int tsi)
 		if (!pt->fds[n].revents)
 			continue;
 
-               unsigned int fds_count = pt->fds_count;
+               fds_count = pt->fds_count;
 		m = lws_service_fd_tsi(context, &pt->fds[n], tsi);
 		if (m < 0)
 			return -1;
@@ -66,6 +67,7 @@ _lws_plat_service_tsi(struct lws_context *context, int timeout_ms, int tsi)
 	struct lws *wsi;
 	unsigned int i;
 	int n;
+	int d;
 
 	/* stay dead once we are dead */
 	if (context == NULL)
@@ -158,7 +160,7 @@ _lws_plat_service_tsi(struct lws_context *context, int timeout_ms, int tsi)
 //	lwsl_notice("%s: in %dms, count %d\n", __func__, (int)(timeout_us / 1000), pt->fds_count);
 //	for (n = 0; n < (int)pt->fds_count; n++)
 //		lwsl_notice("%s: fd %d ev 0x%x POLLIN %d, POLLOUT %d\n", __func__, (int)pt->fds[n].fd, (int)pt->fds[n].events, POLLIN, POLLOUT);
-	int d = WSAPoll((WSAPOLLFD *)&pt->fds[0], pt->fds_count, (int)(timeout_us / LWS_US_PER_MS));
+	d = WSAPoll((WSAPOLLFD *)&pt->fds[0], pt->fds_count, (int)(timeout_us / LWS_US_PER_MS));
 	if (d < 0) {
 		lwsl_err("%s: WSAPoll failed: count %d, err %d: %d\n", __func__, pt->fds_count, d, WSAGetLastError());
 		return 0;

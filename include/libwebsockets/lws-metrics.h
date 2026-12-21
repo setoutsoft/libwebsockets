@@ -231,7 +231,7 @@ typedef struct lws_metric_caliper {
 		assert(0); } \
 	  _name.mt = _mt; _name.us_start = lws_now_usecs(); }
 #define lws_metrics_caliper_declare(_name, _mt) \
-	lws_metric_caliper_t _name = { .mt = _mt, .us_start = lws_now_usecs() }
+	lws_metric_caliper_t _name = { { 0 }, _mt, lws_now_usecs() }
 #define lws_metrics_caliper_report(_name, _go_nogo) \
 	{ if (_name.us_start) { lws_metric_event(_name.mt, _go_nogo, \
 			   (u_mt_t)(lws_now_usecs() - \

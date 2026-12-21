@@ -167,8 +167,10 @@ endif()
 add_library(websockets STATIC ${SOURCES})# ${HDR_PUBLIC})
 set_target_properties(websockets PROPERTIES LINKER_LANGUAGE C)
 list(APPEND LWS_LIBRARIES websockets)
+# 头路径挂在 target 上：树内消费方用源码/生成目录，装出去之后是
+# <prefix>/third-part/libwebsockets（与 third-part/zlib 的 INSTALL_INTERFACE 对齐）。
 target_include_directories(websockets INTERFACE
-	$<INSTALL_INTERFACE:${LWS_INSTALL_INCLUDE_DIR}>
+	$<INSTALL_INTERFACE:third-part/libwebsockets>
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/..>
 )
@@ -182,16 +184,10 @@ set_target_properties (websockets PROPERTIES
 )
 
 
+# 单条规则覆盖 Debug/Release/RelWithDebInfo。写死 CONFIGURATIONS 会让
+# RelWithDebInfo 装不出库，与 third-part/zlib 的安装方式保持一致。
 install(TARGETS websockets
-    CONFIGURATIONS Release
-    RUNTIME DESTINATION bin/Release
-    LIBRARY DESTINATION lib/Release
-    ARCHIVE DESTINATION lib/Release
-)
-
-install(TARGETS websockets
-    CONFIGURATIONS Debug
-    RUNTIME DESTINATION bin/Debug
-    LIBRARY DESTINATION lib/Debug
-    ARCHIVE DESTINATION lib/Debug
+    RUNTIME DESTINATION bin/$<CONFIG>
+    LIBRARY DESTINATION lib/$<CONFIG>
+    ARCHIVE DESTINATION lib/$<CONFIG>
 )

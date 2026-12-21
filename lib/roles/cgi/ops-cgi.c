@@ -136,11 +136,11 @@ rops_close_role_cgi(struct lws_context_per_thread *pt, struct lws *wsi)
 }
 
 static const lws_rops_t rops_table_cgi[] = {
-	/*  1 */ { .pt_init_destroy	= rops_pt_init_destroy_cgi },
-	/*  2 */ { .handle_POLLIN	= rops_handle_POLLIN_cgi },
-	/*  3 */ { .handle_POLLOUT	= rops_handle_POLLOUT_cgi },
-	/*  4 */ { .close_role		= rops_close_role_cgi },
-	/*  5 */ { .destroy_role	= rops_destroy_role_cgi },
+	/*  1 */ LWS_ROPS_ENTRY(pt_init_destroy, rops_pt_init_destroy_cgi),
+	/*  2 */ LWS_ROPS_ENTRY(handle_POLLIN, rops_handle_POLLIN_cgi),
+	/*  3 */ LWS_ROPS_ENTRY(handle_POLLOUT, rops_handle_POLLOUT_cgi),
+	/*  4 */ LWS_ROPS_ENTRY(close_role, rops_close_role_cgi),
+	/*  5 */ LWS_ROPS_ENTRY(destroy_role, rops_destroy_role_cgi),
 };
 
 const struct lws_role_ops role_ops_cgi = {

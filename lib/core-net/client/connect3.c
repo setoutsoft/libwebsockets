@@ -161,6 +161,9 @@ lws_client_connect_3_connect(struct lws *wsi, const char *ads,
 	ssize_t plen = 0;
 	lws_dll2_t *d;
 	char dcce[48];
+#if defined(_DEBUG)
+	char nads[48];
+#endif
 #if defined(LWS_WITH_SYS_FAULT_INJECTION)
 	int cfail;
 #endif
@@ -234,19 +237,18 @@ lws_client_connect_3_connect(struct lws *wsi, const char *ads,
 
 	if (lwsi_state(wsi) == LRS_WAITING_CONNECT &&
 	    lws_socket_is_valid(wsi->desc.sockfd)) {
+		/*
+		 * If the connection failed, the OS-level errno may be
+		 * something like EINPROGRESS rather than the actual problem
+		 * that prevented a connection. This value will represent the
+		 * "real" problem that we should report to the caller.
+		 */
+		int real_errno = 0;
 
 		if (!wsi->dns_sorted_list.count &&
 		    !wsi->sul_connect_timeout.list.owner)
 			/* no dns results and no ongoing timeout for one */
 			goto connect_to;
-
-		/*
-		 * If the connection failed, the OS-level errno may be
-		 * something like EINPROGRESS rather than the actual problem
-		 * that prevented a connection. This value will represent the
-		 * “real” problem that we should report to the caller.
-		 */
-		int real_errno = 0;
 
 		switch (lws_client_connect_check(wsi, &real_errno)) {
 		case LCCCR_CONNECTED:
@@ -561,8 +563,6 @@ ads_known:
 #if defined(LWS_WITH_UNIX_SOCK)
 			if (!wsi->unix_skt) {
 #endif
-
-			char nads[48];
 
 			lws_sa46_write_numeric_address(&wsi->sa46_peer, nads,
 						       sizeof(nads));
