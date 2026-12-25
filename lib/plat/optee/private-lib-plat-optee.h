@@ -36,6 +36,7 @@
  #define LWS_ENOTCONN ENOTCONN
  #define LWS_EWOULDBLOCK EWOULDBLOCK
  #define LWS_EADDRINUSE EADDRINUSE
+ #define LWS_EADDRNOTAVAIL EADDRNOTAVAIL
 
  #define lws_set_blocking_send(wsi)
 

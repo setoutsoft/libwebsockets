@@ -150,6 +150,7 @@ typedef pthread_mutex_t lws_mutex_t;
 #define LWS_ENOTCONN ENOTCONN
 #define LWS_EWOULDBLOCK EWOULDBLOCK
 #define LWS_EADDRINUSE EADDRINUSE
+#define LWS_EADDRNOTAVAIL EADDRNOTAVAIL
 #define lws_set_blocking_send(wsi)
 #define LWS_SOCK_INVALID (-1)
 
